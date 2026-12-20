@@ -25,7 +25,7 @@ export const personalInfo: PersonalInfo = {
   resumeUrl:
     "https://drive.google.com/file/d/1KTawbdNw_Z8SG9la-6kQ1VWNu-AnCOJX/view?usp=drive_link",
   profileImage:
-    process.env.NODE_ENV === "production" ? "/portfolio/zj.jpeg" : "/zj.jpeg",
+    process.env.NODE_ENV === "production" ? "/Portfolio/zj.jpeg" : "/zj.jpeg",
 };
 
 export const aboutSections = [
@@ -196,7 +196,7 @@ export const projects: Project[] = [
       "Miro.com",
       "Google Cloud",
     ],
-    githubUrl: "https://github.com/teebs339/Video-Transcribe-RPA",
+    githubUrl: "https://github.com/ZeeshanJaved28/Video-Transcribe-RPA",
   },
   {
     id: "wedding-planner-pdf",
@@ -208,7 +208,8 @@ export const projects: Project[] = [
         ? "/Portfolio/wedding-planner-n8n-new-new.png"
         : "/wedding-planner-n8n-new-new.png",
     technologies: ["JavaScript", "OpenAI GPT-5", "n8n", "Google APIs"],
-    githubUrl: "https://github.com/teebs339/n8n-Wedding-Planner-PDF-generator",
+    githubUrl:
+      "https://github.com/ZeeshanJaved28/n8n-Wedding-Planner-PDF-generator",
   },
   {
     id: "free-flow-learning",
@@ -220,7 +221,7 @@ export const projects: Project[] = [
         ? "/Portfolio/unity-logo.png"
         : "/unity-logo.png",
     technologies: ["C#", "Unity 3D", "Meta Oculus Quest 2", "MySQL"],
-    githubUrl: "https://github.com/teebs339/Free-Flow-Learning",
+    githubUrl: "https://github.com/ZeeshanJaved28/Free-Flow-Learning",
   },
   {
     id: "fmcsa-extractor",
@@ -232,7 +233,7 @@ export const projects: Project[] = [
         ? "/Portfolio/FMCSA.png"
         : "/FMCSA.png",
     technologies: ["RPA", "UiPath", "Excel VBA", "RegEx"],
-    githubUrl: "https://github.com/teebs339/FMCSA-Backend-Data-Extractor",
+    githubUrl: "https://github.com/ZeeshanJaved28/FMCSA-Backend-Data-Extractor",
   },
 ];
 
@@ -311,7 +312,8 @@ export const certifications: Certification[] = [
   },
   {
     id: "isc2-training-certificate-domain-02",
-    title: "Domain 2: Incident Response, Business Continuity and Disaster Recovery Concepts",
+    title:
+      "Domain 2: Incident Response, Business Continuity and Disaster Recovery Concepts",
     issuer: "ISC2",
     date: "July 2024",
     url: "https://drive.google.com/file/d/1RJ2FhY0VGAKigctjrQ9UOIp_Ao_yg_RH/view?usp=sharing",

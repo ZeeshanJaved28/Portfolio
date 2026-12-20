@@ -78,15 +78,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/teebs339/portfolio.git"
+    "url": "git+https://github.com/ZeeshanJaved28/portfolio.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/teebs339/portfolio/issues"
+    "url": "https://github.com/ZeeshanJaved28/portfolio/issues"
   },
-  "homepage": "https://github.com/teebs339/portfolio#readme",
+  "homepage": "https://github.com/ZeeshanJaved28/portfolio#readme",
   "description": "",
   "overrides": {
     "next": {
