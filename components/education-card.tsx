@@ -35,8 +35,8 @@ export function EducationCard({ education }: EducationCardProps) {
       <CardContent className="space-y-4">
         <div>
           <h3 className="font-medium">{education.degree}</h3>
-          {education.gpa && (
-            <p className="text-muted-foreground">GPA: {education.gpa}</p>
+          {education.grade && (
+            <p className="text-muted-foreground">{education.grade}</p>
           )}
         </div>
         {(education.coursework || education.subjects) && (
