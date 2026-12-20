@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header"
 const inter = Inter({ subsets: ["latin"] })
 
 // Base path for GitHub Pages deployment
-const basePath = process.env.NODE_ENV === 'production' ? '/portfolio' : ''
+const basePath = process.env.NODE_ENV === 'production' ? '/Portfolio' : ''
 
 export const metadata = {
   title: "Zeeshan Javed - Automation Engineer | n8n, RPA, React",

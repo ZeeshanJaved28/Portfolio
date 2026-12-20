@@ -187,7 +187,7 @@ export const projects: Project[] = [
       "Built an RPA pipeline using OpenAI Whisper-1, Python, UiPath, and Miro.com to fetch videos, extract audio, generate transcripts, create freeze frames, and upload structured content to Miro Canvas. Presented in Python and UiPath, optimized for VM deployment.",
     image:
       process.env.NODE_ENV === "production"
-        ? "/portfolio/video-transcribe-rpa.png"
+        ? "/Portfolio/video-transcribe-rpa.png"
         : "/video-transcribe-rpa.png",
     technologies: [
       "OpenAI Whisper-1",
@@ -205,7 +205,7 @@ export const projects: Project[] = [
       "Automated form-to-PDF workflow: processes submissions via n8n, structures data with GPT-5, fills Google Slides templates, exports PDFs, and emails them automatically. Built with JavaScript, OpenAI GPT-5, n8n, and Google APIs.",
     image:
       process.env.NODE_ENV === "production"
-        ? "/portfolio/wedding-planner-n8n-new-new.png"
+        ? "/Portfolio/wedding-planner-n8n-new-new.png"
         : "/wedding-planner-n8n-new-new.png",
     technologies: ["JavaScript", "OpenAI GPT-5", "n8n", "Google APIs"],
     githubUrl: "https://github.com/teebs339/n8n-Wedding-Planner-PDF-generator",
@@ -217,7 +217,7 @@ export const projects: Project[] = [
       "Expanded an immersive VR educational app with interactive physics simulations, persistent user progress, and leaderboards for scalable learning experiences. Built with C#, Unity 3D, Meta Oculus Quest 2, and MySQL.",
     image:
       process.env.NODE_ENV === "production"
-        ? "/portfolio/unity-logo.png"
+        ? "/Portfolio/unity-logo.png"
         : "/unity-logo.png",
     technologies: ["C#", "Unity 3D", "Meta Oculus Quest 2", "MySQL"],
     githubUrl: "https://github.com/teebs339/Free-Flow-Learning",
@@ -229,7 +229,7 @@ export const projects: Project[] = [
       "Developed an RPA bot to automatically scrape and process FMCSA backend data, parse it into structured Excel reports using RegEx, and format outputs with VBA. Built a dynamic workflow driven by MX/US DOT numbers while ensuring compliance with public FMCSA datasets.",
     image:
       process.env.NODE_ENV === "production"
-        ? "/portfolio/FMCSA.png"
+        ? "/Portfolio/FMCSA.png"
         : "/FMCSA.png",
     technologies: ["RPA", "UiPath", "Excel VBA", "RegEx"],
     githubUrl: "https://github.com/teebs339/FMCSA-Backend-Data-Extractor",

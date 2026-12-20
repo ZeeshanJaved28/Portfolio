@@ -1,13 +1,14 @@
 /** @type {import('next').NextConfig} */
+const isProd = process.env.NODE_ENV === 'production';
+
 const nextConfig = {
-  output: 'export', // Enable static export
+  output: 'export',
+  trailingSlash: true,
   images: {
-    unoptimized: true, // Disable Image Optimization API as it's not available for static exports
+    unoptimized: true,
   },
-  // If you're using a basePath (for GitHub Pages user/organization sites)
-  basePath: process.env.NODE_ENV === 'production' ? '/portfolio' : '',
-  // If you're using assetPrefix (for GitHub Pages project sites)
-  assetPrefix: process.env.NODE_ENV === 'production' ? '/portfolio/' : '',
+  basePath: isProd ? '/Portfolio' : '',
+  assetPrefix: isProd ? '/Portfolio/' : '',
 }
 
 export default nextConfig
