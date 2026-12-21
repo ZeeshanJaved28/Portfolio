@@ -11,7 +11,7 @@ import type {
 
 export const personalInfo: PersonalInfo = {
   name: "Zeeshan Javed",
-  title: "Professional Software Engineer",
+  title: "Software Engineer • AI Developer • Cybersecurity Enthusiast",
   bio: "Junior Software Engineer and Full-Stack AI Developer with 1+ year of experience building modern web applications and AI-powered solutions. Skilled in Python, JavaScript, TypeScript, React.js, Next.js, and PHP, with expertise in Generative AI, LLMs, RAG, and Machine Learning. Also trained in Cybersecurity, with an interest in secure software development and emerging technologies.",
   location: "Karachi, Pakistan",
   education: "BS Software Engineering",
@@ -139,7 +139,7 @@ export const educations: Education[] = [
     id: "dsu-bsse",
     institution: "DHA Suffa University",
     location: "Karachi, Pakistan",
-    degree: "Bachelor of Science in Software Engineering",
+    degree: "B.S. (Software Engineering)",
     grade: "CGPA: 3.49/4.00",
     startDate: "Nov 2021",
     endDate: "July 2023",
@@ -238,46 +238,87 @@ export const projects: Project[] = [
 ];
 
 export const achievements: Achievement[] = [
+  // {
+  //   id: "team-leadership",
+  //   title: "Team Leadership",
+  //   organization: "Sybros Tech",
+  //   description:
+  //     "Led the RPA team at Sybros Tech to deliver enterprise automations, optimize workflows, and boost efficiency. Mentored developers, managed multiple projects using agile methodologies, and earned a LinkedIn recommendation from the CEO for leadership and technical excellence.",
+  //   links: [
+  //     {
+  //       url: "https://www.linkedin.com/in//",
+  //       text: "LinkedIn Profile",
+  //     },
+  //     {
+  //       url: "https://drive.google.com/file/d/1WNQjBqon14Xk6qgpfdOJw9HBeVa9nRSm/view?usp=sharing",
+  //       text: "View Recommendation Letter",
+  //     },
+  //   ],
+  // },
+  // {
+  //   id: "umt-workshop",
+  //   title: "Conducted Workshops in UMT",
+  //   organization: "Sybros Tech",
+  //   description:
+  //     "UMT's Department of AI hosted an RPA workshop in collaboration with Sybros Tech. On May 3, 2024, an MoU was signed to offer student internships. Workshop led by CEO Maaz Tariq & TL Ateeb Shahid.",
+  //   links: [
+  //     {
+  //       url: "https://www.facebook.com/SSTUMTofficial/posts/pfbid0BqiUZLoGXsBh3EtbrmE4YTKzH5f7M5DoBKeYtMBCmkqMva9qpiNZzTWVAPyFPsdBl?rdid=zdE5DEPz1xLNUwBv#",
+  //       text: "View Post 1",
+  //     },
+  //     {
+  //       url: "https://www.facebook.com/SSTUMTofficial/posts/pfbid02P9CE7mTX1qCsrVoS8SPE6m2jm5B3teDnxhniXdepmyBv3scfnrKQMDfC5BbY8gpJl",
+  //       text: "View Post 2",
+  //     },
+  //   ],
+  // },
+  // {
+  //   id: "uae-work-experience",
+  //   title: "UAE Work Experience",
+  //   organization: "1XL Infra & Real Estate Development LLC",
+  //   description:
+  //     "Led AI-driven automation and software projects across the UAE, operating out of **Burj Khalifa, Dubai**. Built enterprise-grade solutions using RPA, n8n, Python, Node.js, machine learning models, Docker, and CRM integrations that optimized workflows, reduced manual effort, and improved operational efficiency for clients in multiple sectors.",
+  // },
   {
-    id: "team-leadership",
-    title: "Team Leadership",
-    organization: "Sybros Tech",
+    id: "deans-honor-list",
+    title: "Dean's Honor List",
+    organization: "DHA Suffa University",
     description:
-      "Led the RPA team at Sybros Tech to deliver enterprise automations, optimize workflows, and boost efficiency. Mentored developers, managed multiple projects using agile methodologies, and earned a LinkedIn recommendation from the CEO for leadership and technical excellence.",
-    links: [
-      {
-        url: "https://www.linkedin.com/in//",
-        text: "LinkedIn Profile",
-      },
-      {
-        url: "https://drive.google.com/file/d/1WNQjBqon14Xk6qgpfdOJw9HBeVa9nRSm/view?usp=sharing",
-        text: "View Recommendation Letter",
-      },
-    ],
+      "Recognized on the Dean's Honor List by DHA Suffa University for outstanding academic performance in the last four semesters of the BS Software Engineering program.",
+    // links: [
+    //   {
+    //     url: "",
+    //     text: "View Dean Honor Lists & Certificates",
+    //   },
+    // ],
   },
   {
-    id: "umt-workshop",
-    title: "Conducted Workshops in UMT",
-    organization: "Sybros Tech",
+    id: "google-scholar-recognition",
+    title: "Google Scholar Recognition",
+    organization: "DHA Suffa University – CS Farewell",
     description:
-      "UMT's Department of AI hosted an RPA workshop in collaboration with Sybros Tech. On May 3, 2024, an MoU was signed to offer student internships. Workshop led by CEO Maaz Tariq & TL Ateeb Shahid.",
-    links: [
-      {
-        url: "https://www.facebook.com/SSTUMTofficial/posts/pfbid0BqiUZLoGXsBh3EtbrmE4YTKzH5f7M5DoBKeYtMBCmkqMva9qpiNZzTWVAPyFPsdBl?rdid=zdE5DEPz1xLNUwBv#",
-        text: "View Post 1",
-      },
-      {
-        url: "https://www.facebook.com/SSTUMTofficial/posts/pfbid02P9CE7mTX1qCsrVoS8SPE6m2jm5B3teDnxhniXdepmyBv3scfnrKQMDfC5BbY8gpJl",
-        text: "View Post 2",
-      },
-    ],
+      "Received a Google Scholar trophy in recognition of academic achievement at the Computer Science Farewell ceremony.",
   },
   {
-    id: "uae-work-experience",
-    title: "UAE Work Experience",
-    organization: "1XL Infra & Real Estate Development LLC",
+    id: "intermediate-academic-excellence",
+    title: "A+ Grade – Scholarship Performa",
+    organization: "Govt. PECHS College",
     description:
-      "Led AI-driven automation and software projects across the UAE, operating out of **Burj Khalifa, Dubai**. Built enterprise-grade solutions using RPA, n8n, Python, Node.js, machine learning models, Docker, and CRM integrations that optimized workflows, reduced manual effort, and improved operational efficiency for clients in multiple sectors.",
+      "Achieved an A+ grade in Intermediate and was eligible to apply for the merit-based scholarship by submitting the official scholarship performa.",
+  },
+  {
+    id: "cricket-tournament-finalist",
+    title: "Cricket Tournament Finalist",
+    organization: "Govt. PECHS College",
+    description:
+      "Represented the college cricket team in an on-campus cricket tournament and advanced to the final, receiving a trophy in recognition of the team's performance.",
+  },
+  {
+    id: "whgs-academic-excellence",
+    title: "Academic Excellence Award",
+    organization: "White House Grammar School",
+    description:
+      "Awarded a medal and certificate by WHGS in recognition of outstanding academic performance for achieving an A Grade.",
   },
 ];
 

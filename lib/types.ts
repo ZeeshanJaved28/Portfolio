@@ -34,7 +34,7 @@ export interface Education {
   duration: string
   grade: string
   coursework?: string[]
-  subjects: string[]
+  subjects?: string[]
 }
 
 export interface Achievement {

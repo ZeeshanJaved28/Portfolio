@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Briefcase,
   Code,
-  Mail,
   Github,
   Linkedin,
   Download,
@@ -15,16 +14,14 @@ import {
   Wrench,
   MapPin,
   GraduationCap,
-  MessageSquare,
-  Phone,
   Zap,
   Bot,
-  Workflow,
+  ShieldCheck,
+  CalendarDays,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import ContactForm from "@/components/contact-form";
 import { NeuralBackground } from "@/components/neural-background";
 import {
   personalInfo,
@@ -38,6 +35,13 @@ import {
   aboutSections,
   educations,
 } from "@/lib/data";
+
+const heroTags = [
+  { label: "Python", Icon: Zap },
+  { label: "ML", Icon: Bot },
+  { label: "Next.js", Icon: Code },
+  { label: "Cyber Security", Icon: ShieldCheck },
+];
 
 export default function Home() {
   const latestExperience = experiences[0];
@@ -70,31 +74,17 @@ export default function Home() {
             <p className="text-xl md:text-2xl text-muted-foreground mb-3">
               {personalInfo.title}
             </p>
-            <div className="flex flex-wrap gap-2 justify-center mb-4">
-              <Badge
-                variant="outline"
-                className="text-xs px-3 py-1 border-primary/30 text-primary"
-              >
-                <Zap className="h-3 w-3 mr-1" /> Python
-              </Badge>
-              <Badge
-                variant="outline"
-                className="text-xs px-3 py-1 border-primary/30 text-primary"
-              >
-                <Bot className="h-3 w-3 mr-1" /> ML
-              </Badge>
-              <Badge
-                variant="outline"
-                className="text-xs px-3 py-1 border-primary/30 text-primary"
-              >
-                <Code className="h-3 w-3 mr-1" /> Next.js
-              </Badge>
-              <Badge
-                variant="outline"
-                className="text-xs px-3 py-1 border-primary/30 text-primary"
-              >
-                <Workflow className="h-3 w-3 mr-1" /> Cyber Security
-              </Badge>
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+              {heroTags.map(({ label, Icon }) => (
+                <Badge
+                  key={label}
+                  variant="outline"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 text-xs leading-none border-primary/30 text-primary"
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>{label}</span>
+                </Badge>
+              ))}
             </div>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-8 justify-center">
               {personalInfo.bio}
@@ -204,7 +194,7 @@ export default function Home() {
             {/* Details Box - Right */}
             <div className="glass-card dark:glass-card-dark p-8 rounded-2xl">
               <h2 className="text-3xl font-bold mb-6">Details</h2>
-              <div className="space-y-6">
+              <div className="flex flex-col gap-6 h-full">
                 <div>
                   <div className="flex items-center gap-2 text-muted-foreground mb-2">
                     <MapPin className="h-5 w-5" />
@@ -309,20 +299,20 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 items-stretch">
             {educations.map((education, index) => (
               <div
                 key={education.id}
-                className="animate-fade-in"
+                className="animate-fade-in h-full"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="glass-card dark:glass-card-dark p-8 rounded-2xl">
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
-                    <div>
-                      <h3 className="text-2xl font-semibold mb-2">
+                <div className="glass-card dark:glass-card-dark p-6 md:p-8 rounded-2xl h-full flex flex-col">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4 mb-4">
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-xl md:text-2xl font-semibold leading-snug mb-2">
                         {education.institution}
                       </h3>
-                      <p className="text-muted-foreground text-lg mb-1">
+                      <p className="text-muted-foreground text-base md:text-lg mb-1">
                         {education.degree}
                       </p>
                       {education.grade && (
@@ -331,11 +321,16 @@ export default function Home() {
                         </p>
                       )}
                     </div>
-                    <Badge className="mt-4 md:mt-0 w-fit">
+
+                    <Badge className="shrink-0 w-fit whitespace-nowrap gap-2 rounded-full px-4 py-2 text-sm font-medium">
+                      <CalendarDays className="h-4 w-4" />
                       {education.startDate} - {education.endDate}
                     </Badge>
                   </div>
-                  <p className="text-muted-foreground">{education.location}</p>
+
+                  <p className="text-muted-foreground mt-auto pt-2">
+                    {education.location}
+                  </p>
                 </div>
               </div>
             ))}
@@ -482,162 +477,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="mb-20">
-          <div className="mb-6">
-            <div className="flex items-center gap-3 mb-2">
-              <MessageSquare className="h-8 w-8 text-primary" />
-              <h2 className="text-3xl font-bold">Get in Touch</h2>
-            </div>
-            <p className="text-muted-foreground text-lg max-w-2xl">
-              Looking to automate your business processes or need a
-              production-grade automation system? Let's connect and discuss how
-              I can help.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Contact Form */}
-            <div className="glass-card dark:glass-card-dark p-8 rounded-2xl">
-              <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
-              <ContactForm />
-            </div>
-
-            {/* Contact Info */}
-            <div className="space-y-6">
-              <div className="glass-card dark:glass-card-dark p-8 rounded-2xl">
-                <h3 className="text-2xl font-semibold mb-6">
-                  Contact Information
-                </h3>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-primary/10">
-                      <Mail className="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground mb-1">
-                        Email
-                      </p>
-                      <a
-                        href={`mailto:${contactInfo.email}`}
-                        className="font-medium hover:text-primary transition-colors"
-                      >
-                        {contactInfo.email}
-                      </a>
-                    </div>
-                  </div>
-
-                  {contactInfo.phone && (
-                    <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-lg bg-primary/10">
-                        <Phone className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground mb-1">
-                          Phone
-                        </p>
-                        <a
-                          href={`tel:${contactInfo.phone}`}
-                          className="font-medium hover:text-primary transition-colors"
-                        >
-                          {contactInfo.phone}
-                        </a>
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-primary/10">
-                      <MapPin className="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground mb-1">
-                        Location
-                      </p>
-                      <p className="font-medium">{contactInfo.location}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Social Links */}
-              <div className="glass-card dark:glass-card-dark p-8 rounded-2xl">
-                <h3 className="text-lg font-semibold mb-4">Connect with me</h3>
-                <div className="flex gap-4">
-                  {contactInfo.socialLinks.linkedin && (
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      asChild
-                      className="glass-card dark:glass-card-dark hover:scale-110 transition-smooth hover:bg-primary hover:text-primary-foreground hover:border-primary"
-                    >
-                      <a
-                        href={contactInfo.socialLinks.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="LinkedIn"
-                      >
-                        <Linkedin className="h-5 w-5" />
-                      </a>
-                    </Button>
-                  )}
-                  {contactInfo.socialLinks.github && (
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      asChild
-                      className="glass-card dark:glass-card-dark hover:scale-110 transition-smooth hover:bg-primary hover:text-primary-foreground hover:border-primary"
-                    >
-                      <a
-                        href={contactInfo.socialLinks.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub"
-                      >
-                        <Github className="h-5 w-5" />
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
+        <section className="mb-10 text-center">
+          <h2 className="text-3xl font-bold mb-3">Let's work together</h2>
+          <p className="text-muted-foreground mb-6">
+            Looking for scalable software solutions or AI-powered applications?
+          </p>
+          <Button asChild size="lg" className="group">
+            <Link href="/contact">
+              Get in Touch
+              <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </Button>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-border/20 mt-20 py-8">
-        <div className="container flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} {personalInfo.name}. All rights
-            reserved.
-          </p>
-          <div className="flex gap-4">
-            {contactInfo.socialLinks.linkedin && (
-              <Button variant="ghost" size="icon" asChild>
-                <a
-                  href={contactInfo.socialLinks.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </a>
-              </Button>
-            )}
-            {contactInfo.socialLinks.github && (
-              <Button variant="ghost" size="icon" asChild>
-                <a
-                  href={contactInfo.socialLinks.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Github className="h-4 w-4" />
-                </a>
-              </Button>
-            )}
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import "@/app/globals.css"
 import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SiteHeader } from "@/components/site-header"
+import { SiteFooter } from "@/components/site-footer"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -10,24 +11,34 @@ const inter = Inter({ subsets: ["latin"] })
 const basePath = process.env.NODE_ENV === 'production' ? '/Portfolio' : ''
 
 export const metadata = {
-  title: "Zeeshan Javed - Automation Engineer | n8n, RPA, React",
+  title: "Zeeshan Javed - Software Engineer | Full-Stack AI Developer | Cybersecurity",
   description:
-    "AI Automation Engieer with 3+ years building production-grade automation systems using n8n, UiPath, React, and Python. Specializing in enterprise RPA, CRM integrations, and AI/ML workflows. Based in Dubai, UAE.",
+    "Jr. Software Engineer with 1+ year of experience in full-stack web development and AI-powered applications. Skilled in Python, JavaScript, TypeScript, React, Next.js, PHP, Laravel, Generative AI, Machine Learning, LLMs, and RAG. Also trained in Cybersecurity and interested in secure software development. Based in Karachi, Pakistan.",
   keywords: [
-    "AI Automation Engineer",
     "Software Engineer",
-    "RPA Developer",
-    "n8n Expert",
-    "UiPath Developer",
-    "Power Automate",
-    "React Developer",
-    "Python Automation",
-    "CRM Integration",
-    "Enterprise Automation",
+    "Full-Stack Developer",
+    "Full-Stack AI Developer",
+    "Full-Stack Web Developer",
+    "AI Developer",
+    "Generative AI",
     "Machine Learning",
-    "Process Automation",
-    "Dubai UAE",
-    "Workflow Automation",
+    "Cybersecurity",
+    "Python Developer",
+    "JavaScript Developer",
+    "TypeScript",
+    "React Developer",
+    "Next.js Developer",
+    "Node.js",
+    "PHP Developer",
+    "Laravel Developer",
+    "FastAPI",
+    "Large Language Models",
+    "LLM",
+    "Retrieval-Augmented Generation",
+    "RAG",
+    "Hugging Face",
+    "Secure Software Development",
+    "Karachi Pakistan"
   ],
   authors: [{ name: "Zeeshan Javed" }],
   creator: "Zeeshan Javed",
@@ -35,16 +46,16 @@ export const metadata = {
     type: "website",
     locale: "en_US",
     url: "https://zeeshanjaved.com",
-    title: "Zeeshan Javed | AI Automation Engieer",
+    title: "Zeeshan Javed | Software Engineer & AI Developer",
     description:
-      "Building production-grade automation systems with n8n, UiPath, React, and Python. Enterprise RPA, CRM integrations, and AI/ML workflows.",
+      "Building modern full-stack applications and AI-powered solutions with expertise in Generative AI, Machine Learning, and an interest in Cybersecurity.",
     siteName: "Zeeshan Javed Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zeeshan Javed | AI Automation Engieer",
+    title: "Zeeshan Javed | Software Engineer & AI Developer",
     description:
-      "Building production-grade automation systems with n8n, UiPath, React, and Python. Enterprise RPA, CRM integrations, and AI/ML workflows.",
+      "Software Engineer specializing in Full-Stack Development, Generative AI, Machine Learning, and exploring Cybersecurity.",
   },
   icons: {
     icon: [
@@ -70,6 +81,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <SiteHeader />
           {children}
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>

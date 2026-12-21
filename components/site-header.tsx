@@ -17,7 +17,7 @@ const navItems = [
   { name: "Achievements", href: "/achievements", icon: Award },
   { name: "Certifications", href: "/certifications", icon: FileText },
   { name: "Education", href: "/education", icon: GraduationCap },
-  { name: "Contact", href: "/#contact", icon: Mail },
+  { name: "Contact", href: "/contact", icon: Mail },
 ]
 
 export function SiteHeader() {
@@ -26,8 +26,7 @@ export function SiteHeader() {
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/"
-    if (href === "/#contact") return false
-    return pathname === href
+    return pathname === href || pathname === `${href}/`
   }
 
   return (
