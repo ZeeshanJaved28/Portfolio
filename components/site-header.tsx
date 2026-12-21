@@ -1,14 +1,30 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { useState } from "react"
-import { Home, Briefcase, Code, Award, FileText, GraduationCap, Mail, Menu } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { ModeToggle } from "@/components/mode-toggle"
-import { personalInfo } from "@/lib/data"
-import { cn } from "@/lib/utils"
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import {
+  Home,
+  Briefcase,
+  Code,
+  Award,
+  FileText,
+  GraduationCap,
+  Mail,
+  Menu,
+} from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { ModeToggle } from "@/components/mode-toggle";
+import { personalInfo } from "@/lib/data";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { name: "Home", href: "/", icon: Home },
@@ -18,57 +34,90 @@ const navItems = [
   { name: "Certifications", href: "/certifications", icon: FileText },
   { name: "Education", href: "/education", icon: GraduationCap },
   { name: "Contact", href: "/contact", icon: Mail },
-]
+];
 
 export function SiteHeader() {
-  const pathname = usePathname()
-  const [sheetOpen, setSheetOpen] = useState(false)
+  const pathname = usePathname();
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 80);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/"
-    return pathname === href || pathname === `${href}/`
-  }
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname === `${href}/`;
+  };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/20 bg-background/40 backdrop-blur-xl supports-[backdrop-filter]:bg-background/20">
-      <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="text-xl font-bold hover:text-primary transition-colors">
+    <header
+      className={cn(
+        "fixed top-0 left-0 z-50 w-full transition-all duration-500 ease-in-out",
+        isScrolled ? "pt-3 px-3 sm:px-6" : "pt-0 px-0",
+      )}
+    >
+      <div
+        className={cn(
+          "mx-auto flex items-center justify-between transition-all duration-500 ease-in-out",
+          isScrolled
+            ? "max-w-6xl h-16 rounded-full border border-border/40 bg-background/75 px-6 shadow-lg shadow-black/5 backdrop-blur-2xl"
+            : "container h-16 border-b border-border/20 bg-background/40 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/20",
+        )}
+      >
+        <Link
+          href="/"
+          className="text-lg sm:text-xl font-bold hover:text-primary transition-colors whitespace-nowrap"
+        >
           {personalInfo.name}
         </Link>
 
         <div className="flex items-center gap-2">
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-2">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 title={item.name}
                 className={cn(
-                  "inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-smooth",
+                  "inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-all duration-300",
                   isActive(item.href)
                     ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                 )}
               >
-                <item.icon className="h-4 w-4" />
-                <span className="hidden lg:inline">{item.name}</span>
+                <item.icon className="h-4 w-4 shrink-0" />
+                <span className="hidden xl:inline">{item.name}</span>
               </Link>
             ))}
           </nav>
 
-          {/* Mobile Navigation - Hamburger + Sheet */}
+          {/* Mobile Navigation */}
           <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden h-9 w-9">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="md:hidden h-9 w-9 rounded-full"
+              >
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
+
             <SheetContent side="right" className="w-72">
               <SheetHeader>
                 <SheetTitle>Navigation</SheetTitle>
               </SheetHeader>
+
               <nav className="flex flex-col gap-1 mt-6">
                 {navItems.map((item) => (
                   <Link
@@ -76,10 +125,10 @@ export function SiteHeader() {
                     href={item.href}
                     onClick={() => setSheetOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-smooth",
+                      "flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-colors",
                       isActive(item.href)
                         ? "bg-primary/10 text-primary"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                     )}
                   >
                     <item.icon className="h-5 w-5" />
@@ -90,9 +139,11 @@ export function SiteHeader() {
             </SheetContent>
           </Sheet>
 
-          <ModeToggle />
+          <div className="flex items-center justify-center">
+            <ModeToggle />
+          </div>
         </div>
       </div>
     </header>
-  )
+  );
 }

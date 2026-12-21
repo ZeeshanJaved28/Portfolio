@@ -80,7 +80,7 @@ export default function RootLayout({
       <body className={inter.className} suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <SiteHeader />
-          {children}
+          <main className="pt-16">{children}</main>
           <SiteFooter />
         </ThemeProvider>
       </body>
