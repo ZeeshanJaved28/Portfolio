@@ -25,7 +25,7 @@ export default function ExperiencePage() {
             <h1 className="text-4xl md:text-5xl font-bold">Experience</h1>
           </div>
           <p className="text-muted-foreground text-lg">
-            From enterprise RPA to AI-driven automation systems across the UAE
+            From full-stack web apps to AI-powered systems across the Pakistan
             and beyond
           </p>
           <div className="flex flex-wrap gap-3 mt-4">

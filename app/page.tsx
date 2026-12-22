@@ -20,9 +20,8 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { NeuralBackground } from "@/components/neural-background";
 import {
   personalInfo,
   contactInfo,
@@ -36,6 +35,7 @@ import {
   educations,
 } from "@/lib/data";
 import { ViewAllLabel } from "@/components/view-all-label";
+import { NeuralBackground } from "@/components/neural-background";
 
 const heroTags = [
   { label: "Python", Icon: Zap },

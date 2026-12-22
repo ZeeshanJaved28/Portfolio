@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "Zeeshan Javed Portfolio",
     images: [
       {
-        url: `${basePath}/og-image.png`,
+        url: `${basePath}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: "Zeeshan Javed Portfolio",
@@ -73,15 +73,11 @@ export const metadata: Metadata = {
       "Zeeshan Javed - Software Engineer | Full-Stack AI Developer | Cybersecurity",
     description:
       "Software Engineer specializing in Full-Stack Development, Generative AI, Machine Learning, and exploring Cybersecurity.",
-    images: [`${basePath}/og-image.png`],
+    images: [`${basePath}/og-image.jpg`],
   },
   icons: {
-    icon: [
-      { url: `${basePath}/favicon.ico`, sizes: "any" },
-      { url: `${basePath}/zj-icon.png`, type: "image/png", sizes: "256x256" },
-    ],
+    icon: [{ url: `${basePath}/zj-icon.png`, type: "image/png", sizes: "256x256" }],
     apple: `${basePath}/zj-icon.png`,
-    shortcut: `${basePath}/favicon.ico`,
   },
   manifest: `${basePath}/site.webmanifest`,
 };

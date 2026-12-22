@@ -35,7 +35,56 @@ export const aboutSections = [
   "I am passionate about continuous learning, exploring emerging technologies, and turning innovative ideas into practical applications. My goal is to grow at the intersection of Software Engineering, Artificial Intelligence, and Cybersecurity.",
 ];
 
-export const experiences: Experience[] = [];
+export const experiences: Experience[] = [
+  {
+    id: "mydigibits-junior-software-engineer",
+    title: "Junior Software Engineer",
+    company: "MyDigiBits",
+    location: "NASTP Silicon Valley 01, Karachi, Pakistan",
+    startDate: "Apr 2026",
+    endDate: "Present",
+    duration: "Present",
+    description:
+      "Build and maintain scalable web applications end to end, covering business logic, database design, REST APIs and secure access control. Integrate AI features such as LLM applications and RAG, and collaborate with the team to fix bugs and improve reliability.",
+    achievements: [
+      "Built and maintained scalable web apps end to end, including business logic, database design and REST APIs.",
+      "Implemented authentication and role-based access control across applications.",
+      "Integrated AI features like LLM apps and RAG, fixed bugs and improved reliability.",
+    ],
+    tools: [
+      "Next.js",
+      "REST APIs",
+      "LLMs & RAG",
+      "Git/GitHub",
+      "Jira",
+    ],
+    languages: ["JavaScript", "Python", "PHP", "SQL"],
+  },
+  {
+    id: "mydigibits-software-engineering-intern",
+    title: "Software Engineering Intern",
+    company: "MyDigiBits",
+    location: "NASTP Silicon Valley 01, Karachi, Pakistan",
+    startDate: "Sep 2025",
+    endDate: "Mar 2026",
+    duration: "7 months",
+    description:
+      "Worked on full-stack web applications using Next.js, handling responsive interfaces, REST API integration, authentication and databases, while integrating AI, ML and LLM features into products.",
+    achievements: [
+      "Built and maintained full-stack web apps with Next.js and responsive UIs.",
+      "Handled REST API integration, authentication and database management.",
+      "Integrated AI, ML and LLM features, and helped debug, test and speed up the product with the team.",
+    ],
+    tools: [
+      "Next.js",
+      "REST APIs",
+      "Authentication",
+      "Databases",
+      "AI/ML & LLMs",
+    ],
+    languages: ["JavaScript", "Python", "SQL"],
+  },
+];
 
 export const educations: Education[] = [
   {
