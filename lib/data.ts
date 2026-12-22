@@ -51,13 +51,7 @@ export const experiences: Experience[] = [
       "Implemented authentication and role-based access control across applications.",
       "Integrated AI features like LLM apps and RAG, fixed bugs and improved reliability.",
     ],
-    tools: [
-      "Next.js",
-      "REST APIs",
-      "LLMs & RAG",
-      "Git/GitHub",
-      "Jira",
-    ],
+    tools: ["Next.js", "REST APIs", "LLMs & RAG", "Git/GitHub", "Jira"],
     languages: ["JavaScript", "Python", "PHP", "SQL"],
   },
   {
@@ -135,6 +129,24 @@ const img = (file: string) =>
   process.env.NODE_ENV === "production" ? `/Portfolio/${file}` : `/${file}`;
 
 export const projects: Project[] = [
+  {
+    id: "personal-portfolio-website",
+    title: "Personal Portfolio Website",
+    description:
+      "Designed and developed a responsive personal portfolio website to showcase my professional experience, technical skills, and projects. Integrated EmailJS for contact form submissions with email notifications, and implemented Git/GitHub for version control and project management.",
+    image: img("portfolio-website.png"),
+    technologies: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "EmailJS",
+      "Git",
+      "GitHub",
+    ],
+    githubUrl: "YOUR_GITHUB_REPOSITORY_URL",
+    liveUrl: "https://zeeshanjaved28.github.io/Portfolio/",
+  },
   {
     id: "ai-healthcare-management",
     title:
@@ -284,7 +296,8 @@ export const projects: Project[] = [
       "ACL",
       "Static Routing",
     ],
-    githubUrl: "https://github.com/ZeeshanJaved28/IPsec-VPN-Tunnel-Between-Two-Routers",
+    githubUrl:
+      "https://github.com/ZeeshanJaved28/IPsec-VPN-Tunnel-Between-Two-Routers",
   },
 ];
 

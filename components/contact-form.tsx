@@ -45,7 +45,7 @@ export default function ContactForm() {
       return;
     }
 
-    setStatus({ type: "sending", text: "Sending..." });
+    setStatus({ type: "sending" });
 
     try {
       await emailjs.sendForm(
