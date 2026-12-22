@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { Toaster } from "@/components/ui/sonner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -76,7 +77,9 @@ export const metadata: Metadata = {
     images: [`${basePath}/og-image.jpg`],
   },
   icons: {
-    icon: [{ url: `${basePath}/zj-icon.png`, type: "image/png", sizes: "256x256" }],
+    icon: [
+      { url: `${basePath}/zj-icon.png`, type: "image/png", sizes: "256x256" },
+    ],
     apple: `${basePath}/zj-icon.png`,
   },
   manifest: `${basePath}/site.webmanifest`,
@@ -106,6 +109,7 @@ export default function RootLayout({
           <SiteHeader />
           <div className="flex-1 pt-16">{children}</div>
           <SiteFooter />
+          <Toaster position="top-right" richColors closeButton theme="dark" />
         </ThemeProvider>
       </body>
     </html>

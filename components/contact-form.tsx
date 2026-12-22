@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import emailjs from "emailjs-com";
+import { toast } from "sonner";
 
 export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -56,14 +57,14 @@ export default function ContactForm() {
 
       setForm({ name: "", email: "", phone: "", message: "" });
       setFormErrors({});
-      setStatus({ type: "ok", text: "Message sent, thank you!" });
+      toast.success("Message sent successfully!", {
+        description: "Thank you for reaching out. I'll get back to you soon.",
+      });
     } catch (err: any) {
-      console.error("EmailJS Error Details:", err);
-      console.error("Error Text:", err?.text);
-      console.error("Error Status:", err?.status);
-      setStatus({
-        type: "error",
-        text: err?.text || "Failed to send. Please try again later.",
+      console.error("EmailJS Error:", err);
+
+      toast.error("Message could not be sent!", {
+        description: "Something went wrong. Please try again later.",
       });
     }
   };
@@ -129,15 +130,6 @@ export default function ContactForm() {
         >
           {status.type === "sending" ? "Sending…" : "Send"}
         </button>
-        {status.type !== "idle" && (
-          <p
-            className={`text-sm ${
-              status.type === "error" ? "text-red-500" : "text-green-600"
-            }`}
-          >
-            {status.text}
-          </p>
-        )}
       </div>
     </form>
   );
