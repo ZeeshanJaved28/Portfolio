@@ -144,7 +144,7 @@ export const projects: Project[] = [
       "Git",
       "GitHub",
     ],
-    githubUrl: "YOUR_GITHUB_REPOSITORY_URL",
+    githubUrl: "https://github.com/ZeeshanJaved28/Portfolio",
     liveUrl: "https://zeeshanjaved28.github.io/Portfolio/",
   },
   {
