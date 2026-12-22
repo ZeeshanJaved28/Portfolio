@@ -48,10 +48,10 @@ export default function ContactForm() {
 
     try {
       await emailjs.sendForm(
-        "service_9u7fpbi",
-        "template_ixuq35o",
+        "service_qjxiwkq",
+        "template_a2wyy64",
         formRef.current!,
-        "ehdE9q289VbqNO4oU", //public key
+        "Gto8IBahhX8VwQ2-l", //public key
       );
 
       setForm({ name: "", email: "", phone: "", message: "" });
