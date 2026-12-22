@@ -35,6 +35,7 @@ import {
   aboutSections,
   educations,
 } from "@/lib/data";
+import { ViewAllLabel } from "@/components/view-all-label";
 
 const heroTags = [
   { label: "Python", Icon: Zap },
@@ -237,10 +238,7 @@ export default function Home() {
               <p className="text-muted-foreground text-sm mb-4">
                 {experiences.length} positions
               </p>
-              <div className="flex items-center text-primary group-hover:translate-x-1 transition-transform">
-                <span className="text-sm font-medium">View all</span>
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </div>
+              <ViewAllLabel className="text-primary" />
             </div>
           </Link>
 
@@ -251,10 +249,7 @@ export default function Home() {
               <p className="text-muted-foreground text-sm mb-4">
                 {projects.length} projects
               </p>
-              <div className="flex items-center text-primary group-hover:translate-x-1 transition-transform">
-                <span className="text-sm font-medium">View all</span>
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </div>
+              <ViewAllLabel className="text-primary" />
             </div>
           </Link>
 
@@ -265,10 +260,7 @@ export default function Home() {
               <p className="text-muted-foreground text-sm mb-4">
                 {achievements.length} achievements
               </p>
-              <div className="flex items-center text-primary group-hover:translate-x-1 transition-transform">
-                <span className="text-sm font-medium">View all</span>
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </div>
+              <ViewAllLabel className="text-primary" />
             </div>
           </Link>
 
@@ -279,10 +271,7 @@ export default function Home() {
               <p className="text-muted-foreground text-sm mb-4">
                 {certifications.length} certifications
               </p>
-              <div className="flex items-center text-primary group-hover:translate-x-1 transition-transform">
-                <span className="text-sm font-medium">View all</span>
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </div>
+              <ViewAllLabel className="text-primary" />
             </div>
           </Link>
         </section>
@@ -418,9 +407,9 @@ export default function Home() {
           <section className="mb-20">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-3xl font-bold">Latest Experience</h2>
-              <Button variant="ghost" asChild>
+              <Button variant="ghost" asChild className="group">
                 <Link href="/experience">
-                  View all <ArrowRight className="ml-2 h-4 w-4" />
+                  <ViewAllLabel />
                 </Link>
               </Button>
             </div>
@@ -451,9 +440,9 @@ export default function Home() {
         <section className="mb-20">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-3xl font-bold">Featured Projects</h2>
-            <Button variant="ghost" asChild>
+            <Button variant="ghost" asChild className="group">
               <Link href="/projects">
-                View all <ArrowRight className="ml-2 h-4 w-4" />
+                <ViewAllLabel />
               </Link>
             </Button>
           </div>

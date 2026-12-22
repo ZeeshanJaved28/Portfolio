@@ -46,10 +46,10 @@ export default function ProjectsPage() {
           {projects.map((project, index) => (
             <div
               key={project.id}
-              className="animate-fade-in"
+              className="animate-fade-in row-span-3 grid gap-y-0 [grid-template-rows:subgrid]"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="glass-card dark:glass-card-dark rounded-2xl overflow-hidden">
+              <div className="glass-card dark:glass-card-dark rounded-2xl overflow-hidden row-span-3 grid gap-y-0 [grid-template-rows:subgrid]">
                 <ProjectCard project={project} />
               </div>
             </div>

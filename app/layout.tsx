@@ -1,17 +1,24 @@
-import type React from "react"
-import "@/app/globals.css"
-import { Inter } from "next/font/google"
-import { ThemeProvider } from "@/components/theme-provider"
-import { SiteHeader } from "@/components/site-header"
-import { SiteFooter } from "@/components/site-footer"
+import type React from "react";
+import type { Metadata, Viewport } from "next";
+import "@/app/globals.css";
+import { Inter } from "next/font/google";
+import { ThemeProvider } from "@/components/theme-provider";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"] });
 
 // Base path for GitHub Pages deployment
-const basePath = process.env.NODE_ENV === 'production' ? '/Portfolio' : ''
+const basePath = process.env.NODE_ENV === "production" ? "/Portfolio" : "";
+const siteUrl = "https://zeeshanjaved28.github.io";
 
-export const metadata = {
-  title: "Zeeshan Javed - Software Engineer | Full-Stack AI Developer | Cybersecurity",
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default:
+      "Zeeshan Javed - Software Engineer | Full-Stack AI Developer | Cybersecurity",
+    template: "%s | Zeeshan Javed",
+  },
   description:
     "Jr. Software Engineer with 1+ year of experience in full-stack web development and AI-powered applications. Skilled in Python, JavaScript, TypeScript, React, Next.js, PHP, Laravel, Generative AI, Machine Learning, LLMs, and RAG. Also trained in Cybersecurity and interested in secure software development. Based in Karachi, Pakistan.",
   keywords: [
@@ -38,52 +45,73 @@ export const metadata = {
     "RAG",
     "Hugging Face",
     "Secure Software Development",
-    "Karachi Pakistan"
+    "Karachi Pakistan",
   ],
   authors: [{ name: "Zeeshan Javed" }],
   creator: "Zeeshan Javed",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://zeeshanjaved.com",
-    title: "Zeeshan Javed | Software Engineer & AI Developer",
+    url: `${siteUrl}${basePath}/`,
+    title:
+      "Zeeshan Javed - Software Engineer | Full-Stack AI Developer | Cybersecurity",
     description:
       "Building modern full-stack applications and AI-powered solutions with expertise in Generative AI, Machine Learning, and an interest in Cybersecurity.",
     siteName: "Zeeshan Javed Portfolio",
+    images: [
+      {
+        url: `${basePath}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Zeeshan Javed Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zeeshan Javed | Software Engineer & AI Developer",
+    title:
+      "Zeeshan Javed - Software Engineer | Full-Stack AI Developer | Cybersecurity",
     description:
       "Software Engineer specializing in Full-Stack Development, Generative AI, Machine Learning, and exploring Cybersecurity.",
+    images: [`${basePath}/og-image.png`],
   },
   icons: {
     icon: [
-      // Next.js automatically serves favicon.ico from app directory
-      // For GitHub Pages with basePath, we need to reference it correctly
       { url: `${basePath}/favicon.ico`, sizes: "any" },
-      { url: `${basePath}/zj-icon.ico`, sizes: "any", type: "image/x-icon" },
+      { url: `${basePath}/zj-icon.png`, type: "image/png", sizes: "256x256" },
     ],
-    apple: `${basePath}/zj-icon.ico`,
+    apple: `${basePath}/zj-icon.png`,
     shortcut: `${basePath}/favicon.ico`,
   },
   manifest: `${basePath}/site.webmanifest`,
-}
+};
+
+export const viewport: Viewport = {
+  themeColor: "#22223b",
+};
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className} suppressHydrationWarning>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+      <body
+        className={`${inter.className} flex min-h-screen flex-col`}
+        suppressHydrationWarning
+      >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
           <SiteHeader />
-          <main className="pt-16">{children}</main>
+          <div className="flex-1 pt-16">{children}</div>
           <SiteFooter />
         </ThemeProvider>
       </body>
     </html>
-  )
+  );
 }

@@ -35,104 +35,7 @@ export const aboutSections = [
   "I am passionate about continuous learning, exploring emerging technologies, and turning innovative ideas into practical applications. My goal is to grow at the intersection of Software Engineering, Artificial Intelligence, and Cybersecurity.",
 ];
 
-export const experiences: Experience[] = [
-  {
-    id: "1xl-n8n-automation-expert",
-    title: "n8n Automation Expert",
-    company: "1XL Infra & Real Estate Development LLC",
-    location: "Burj Khalifa, Dubai, UAE",
-    startDate: "Dec 2025",
-    endDate: "Present",
-    duration: "Present",
-    description:
-      "Designed, deployed, and optimized end-to-end automation workflows using n8n to streamline business operations, integrate third-party systems, and eliminate manual processes across multiple departments in a high-demand enterprise environment.",
-    achievements: [
-      "Built and maintained production-grade automation workflows integrating APIs, databases, CRMs, and internal tools.",
-      "Automated complex multi-step business processes, significantly reducing manual workload and operational bottlenecks.",
-      "Debugged, optimized, and scaled live workflows to improve system reliability, performance, and data accuracy.",
-    ],
-    tools: [
-      "n8n",
-      "APIs & Databases",
-      "CRMs & Internal Tools",
-      "Workflow Optimization",
-    ],
-    languages: ["JavaScript", "Node.js", "Python"],
-  },
-  {
-    id: "upwork-software-ai-automation",
-    title: "Software & AI Automation Engineer",
-    company: "Upwork (Top Rated)",
-    location: "Remote - Full Time",
-    startDate: "Jan 2025",
-    endDate: "Dec 2025",
-    duration: "12 months",
-    description:
-      "Worked on software engineering and automation projects delivered through Upwork, earning Top Rated status. Built React.js front ends using TypeScript and developed automation workflows using n8n, UiPath, and Make.com. Delivered production ready systems integrating complex APIs and business processes.",
-    achievements: [
-      "Built and delivered production-grade automation and software projects via Upwork, earning Top Rated status.",
-      "Developed React.js TypeScript front ends and complex automation workflows using n8n, UiPath, and Make.com.",
-      "Implemented enterprise CRM and AI-driven integrations across GoHighLevel, HubSpot, Zoho, Salesforce, and Pipedrive, managing full deployment lifecycle.",
-    ],
-    tools: [
-      "React.js",
-      "TypeScript",
-      "n8n",
-      "UiPath",
-      "Make.com",
-      "GoHighLevel",
-      "HubSpot",
-      "Zoho",
-      "Salesforce",
-      "Pipedrive",
-    ],
-    languages: ["JavaScript", "TypeScript", "Node.js", "Python"],
-  },
-  {
-    id: "sybros-lead-dev",
-    title: "Lead RPA Developer",
-    company: "SYBROS TECH",
-    location: "Lahore, Pakistan (On-Site - Full Time)",
-    startDate: "Oct 2023",
-    endDate: "Jan 2025",
-    duration: "15 months",
-    description:
-      "Position of RPA Team Lead and presented enterprise-grade automations across SAP and non-SAP systems using UiPath, Power Automate, Python, and APIs that wiped out manual work and stabilized core finance and procurement workflows.",
-    achievements: [
-      "Led RPA team, delivering end-to-end automations for SAP Fiori/HANA and CRMs using UiPath, Python, and APIs.",
-      "Built workflows that eliminated manual bottlenecks in finance, procurement, and sales, reducing errors and saving hours.",
-      "Managed full project lifecycle, mentoring developers and providing client and university trainings.",
-    ],
-    tools: [
-      "UiPath/Orchestrator",
-      "Power Automate",
-      "SAP Fiori/HANA",
-      "Python",
-      "APIs",
-    ],
-    languages: ["Python", "JavaScript", "VB.NET", "SQL"],
-    recommendationLetterUrl:
-      "https://drive.google.com/file/d/1WNQjBqon14Xk6qgpfdOJw9HBeVa9nRSm/view?usp=sharing",
-  },
-  {
-    id: "samsung-ai-intern",
-    title: "Artificial Intelligence Intern",
-    company: "SAMSUNG INNOVATION CAMPUS",
-    location: "Lahore, Pakistan (On-Site - Part Time)",
-    startDate: "Sep 2022",
-    endDate: "Dec 2023",
-    duration: "4 months",
-    description:
-      "Applied core ML techniques with Python to preprocess data, build predictive models and extract insights from structured and unstructured datasets.",
-    achievements: [
-      "Solid ML fundamentals in linear algebra, probability, and statistics, with hands-on Python experience (NumPy, Pandas) for data preprocessing and analysis.",
-      "Applied supervised, unsupervised, and NLP techniques to extract actionable insights from structured and unstructured datasets.",
-      "Developed and presented a predictive model for Cytokine protein levels in blood, supporting early detection of inflammation-related conditions.",
-    ],
-    tools: ["Python", "NumPy", "Pandas", "Machine Learning", "NLP"],
-    languages: ["Python"],
-  },
-];
+export const experiences: Experience[] = [];
 
 export const educations: Education[] = [
   {
@@ -179,106 +82,164 @@ export const educations: Education[] = [
   },
 ];
 
+const img = (file: string) =>
+  process.env.NODE_ENV === "production" ? `/Portfolio/${file}` : `/${file}`;
+
 export const projects: Project[] = [
   {
-    id: "video-transcribe-rpa",
-    title: "Video Transcribe RPA",
+    id: "ai-healthcare-management",
+    title:
+      "AI-Powered Healthcare Management System (MediBits - CBC Report Analyzer)",
     description:
-      "Built an RPA pipeline using OpenAI Whisper-1, Python, UiPath, and Miro.com to fetch videos, extract audio, generate transcripts, create freeze frames, and upload structured content to Miro Canvas. Presented in Python and UiPath, optimized for VM deployment.",
-    image:
-      process.env.NODE_ENV === "production"
-        ? "/Portfolio/video-transcribe-rpa.png"
-        : "/video-transcribe-rpa.png",
+      "A healthcare platform that brings patients and doctors together with AI-powered medical assistance. Includes separate patient and doctor portals, role-based access control, appointment management, medical report analysis, and an AI symptom assistant built on LLMs and RAG.",
+    image: img("ai-healthcare-cbc-analyzer-chatbot.png"),
     technologies: [
-      "OpenAI Whisper-1",
+      "Next.js",
       "Python",
-      "UiPath",
-      "Miro.com",
-      "Google Cloud",
+      "FastAPI",
+      "MySQL",
+      "Generative AI",
+      "LLMs",
+      "RAG",
     ],
-    githubUrl: "https://github.com/ZeeshanJaved28/Video-Transcribe-RPA",
+    githubUrl: "",
+    liveUrl: "https://medibits.mydigibits.com/",
+  },
+  // {
+  //   id: "obeversity-education-management",
+  //   title: "OBEversity – Education Management System",
+  //   description:
+  //     "A unified education platform that handles admissions, fees, and learning in one place. I built the Admission and Finance modules along with Moodle-style LMS components.",
+  //   image: img("obeversity.png"),
+  //   technologies: ["PHP", "MySQL", "LMS"],
+  //   githubUrl: "",
+  //   liveUrl: ""
+  // },
+  // {
+  //   id: "asalqeemat-compare-rates",
+  //   title: "AsalQeemat / CompareRates – Price Comparison Platform",
+  //   description:
+  //     "A price comparison platform that ranks products by fixed unit price (per g/kg, ml/L) instead of pack size, so shoppers can compare real value like for like.",
+  //   image: img("asalqeemat.png"),
+  //   technologies: [
+  //     "WordPress",
+  //     "WooCommerce",
+  //     "PHP",
+  //     "MySQL",
+  //     "Nginx",
+  //     "LocalWP",
+  //   ],
+  //   githubUrl: "",
+  // },
+  {
+    id: "social-tasks-management",
+    title: "Social Tasks Management System (Earn10.com)",
+    description:
+      "A remote work platform that offers structured tasks and transparent rewards, created to give people a trustworthy alternative to online earning scams and a way to earn supplementary income.",
+    image: img("social-tasks.png"),
+    technologies: ["PHP", "Next.js", "MySQL", "Base44"],
+    githubUrl: "",
+    liveUrl: "https://earn10.com/",
+  },
+  // {
+  //   id: "pos-ctadminfe",
+  //   title: "Point of Sale (POS) System & CTADMINFE",
+  //   description:
+  //     "Built and integrated APIs for sales and transaction operations in a POS system, and improved the Capital Typing admin frontend by debugging existing code and adding dropdown functionality, making the admin panel more reliable.",
+  //   image: img("pos-ctadminfe.png"),
+  //   technologies: ["REST APIs"],
+  //   githubUrl: "",
+  // },
+  // {
+  //   id: "jmtrader-erp",
+  //   title: "JMTrader PTNEST – ERP System",
+  //   description:
+  //     "Modernized an existing ERP by migrating the codebase to the latest PHP version, fixing and optimizing database queries, and improving the UI/UX for better stability and performance.",
+  //   image: img("jmtrader.png"),
+  //   technologies: ["PHP", "MySQL"],
+  //   githubUrl: "",
+  // },
+  {
+    id: "fyp-genome-disease-detection",
+    title: "FYP: AI for Early Disease Detection Using Genome",
+    description:
+      "A stacked ensemble ML model (LightGBM, Random Forest, KNN and more, with an MLP meta-classifier) that predicts genetic disorders from genomic data with 80.45% accuracy, deployed as a real-time Hugging Face web app.",
+    image: img("fyp-genome.png"),
+    technologies: [
+      "Python",
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
+      "SMOTE",
+      "Google Colab",
+      "Hugging Face",
+    ],
+    githubUrl: "",
+    liveUrl: "https://huggingface.co/spaces/zeeshanjaved28/ai-genome-detection",
   },
   {
-    id: "wedding-planner-pdf",
-    title: "Event Planner PDF Generator",
+    id: "quiz-game-c",
+    title: "Quiz Game",
     description:
-      "Automated form-to-PDF workflow: processes submissions via n8n, structures data with GPT-5, fills Google Slides templates, exports PDFs, and emails them automatically. Built with JavaScript, OpenAI GPT-5, n8n, and Google APIs.",
-    image:
-      process.env.NODE_ENV === "production"
-        ? "/Portfolio/wedding-planner-n8n-new-new.png"
-        : "/wedding-planner-n8n-new-new.png",
-    technologies: ["JavaScript", "OpenAI GPT-5", "n8n", "Google APIs"],
+      "A console-based quiz game built in C as a university project, covering question handling, scoring, and program flow.",
+    image: img("quiz-game.png"),
+    technologies: ["C"],
+    githubUrl: "https://github.com/ZeeshanJaved28/Quiz-Game.git",
+  },
+  {
+    id: "hospital-website",
+    title: "Hospital Website",
+    description:
+      "A responsive hospital website built as a university project, with a clean layout for presenting hospital information and services.",
+    image: img("hospital-website.png"),
+    technologies: ["HTML", "CSS", "JavaScript"],
     githubUrl:
-      "https://github.com/ZeeshanJaved28/n8n-Wedding-Planner-PDF-generator",
+      "https://github.com/ZeeshanJaved28/Hospital-Website-IICT-Project.git",
   },
   {
-    id: "free-flow-learning",
-    title: "Free Flow Learning (FYP)",
+    id: "atm-management-system",
+    title: "ATM Management System",
     description:
-      "Expanded an immersive VR educational app with interactive physics simulations, persistent user progress, and leaderboards for scalable learning experiences. Built with C#, Unity 3D, Meta Oculus Quest 2, and MySQL.",
-    image:
-      process.env.NODE_ENV === "production"
-        ? "/Portfolio/unity-logo.png"
-        : "/unity-logo.png",
-    technologies: ["C#", "Unity 3D", "Meta Oculus Quest 2", "MySQL"],
-    githubUrl: "https://github.com/ZeeshanJaved28/Free-Flow-Learning",
+      "A desktop ATM application with a graphical interface, backed by a SQL database for account and transaction data.",
+    image: img("atm-system.png"),
+    technologies: ["Java", "SQL"],
+    githubUrl:
+      "https://github.com/ZeeshanJaved28/ATM_Management_System_GUI_Project.git",
   },
   {
-    id: "fmcsa-extractor",
-    title: "FMCSA Backend Data Extractor RPA",
+    id: "cn-lab-project",
+    title: "Computer Networks Lab Project",
     description:
-      "Developed an RPA bot to automatically scrape and process FMCSA backend data, parse it into structured Excel reports using RegEx, and format outputs with VBA. Built a dynamic workflow driven by MX/US DOT numbers while ensuring compliance with public FMCSA datasets.",
-    image:
-      process.env.NODE_ENV === "production"
-        ? "/Portfolio/FMCSA.png"
-        : "/FMCSA.png",
-    technologies: ["RPA", "UiPath", "Excel VBA", "RegEx"],
-    githubUrl: "https://github.com/ZeeshanJaved28/FMCSA-Backend-Data-Extractor",
+      "A simulated network designed in Cisco Packet Tracer, configured with static routing, an email server, and file transfer (FTP) between devices.",
+    image: img("cn-lab.png"),
+    technologies: [
+      "Cisco Packet Tracer",
+      "Static Routing",
+      "Email Server",
+      "FTP",
+    ],
+    githubUrl:
+      "https://github.com/ZeeshanJaved28/Computer-Network-Lab-Project.git",
+  },
+  {
+    id: "site-to-site-ipsec-vpn",
+    title: "Site-to-Site IPsec VPN",
+    description:
+      "A secure site-to-site VPN built in Cisco Packet Tracer, using ISAKMP, crypto maps, access control lists, and static routing to protect traffic between two networks.",
+    image: img("ipsec-vpn.png"),
+    technologies: [
+      "Cisco Packet Tracer",
+      "IPsec",
+      "ISAKMP",
+      "Crypto Map",
+      "ACL",
+      "Static Routing",
+    ],
+    githubUrl: "",
   },
 ];
 
 export const achievements: Achievement[] = [
-  // {
-  //   id: "team-leadership",
-  //   title: "Team Leadership",
-  //   organization: "Sybros Tech",
-  //   description:
-  //     "Led the RPA team at Sybros Tech to deliver enterprise automations, optimize workflows, and boost efficiency. Mentored developers, managed multiple projects using agile methodologies, and earned a LinkedIn recommendation from the CEO for leadership and technical excellence.",
-  //   links: [
-  //     {
-  //       url: "https://www.linkedin.com/in//",
-  //       text: "LinkedIn Profile",
-  //     },
-  //     {
-  //       url: "https://drive.google.com/file/d/1WNQjBqon14Xk6qgpfdOJw9HBeVa9nRSm/view?usp=sharing",
-  //       text: "View Recommendation Letter",
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "umt-workshop",
-  //   title: "Conducted Workshops in UMT",
-  //   organization: "Sybros Tech",
-  //   description:
-  //     "UMT's Department of AI hosted an RPA workshop in collaboration with Sybros Tech. On May 3, 2024, an MoU was signed to offer student internships. Workshop led by CEO Maaz Tariq & TL Ateeb Shahid.",
-  //   links: [
-  //     {
-  //       url: "https://www.facebook.com/SSTUMTofficial/posts/pfbid0BqiUZLoGXsBh3EtbrmE4YTKzH5f7M5DoBKeYtMBCmkqMva9qpiNZzTWVAPyFPsdBl?rdid=zdE5DEPz1xLNUwBv#",
-  //       text: "View Post 1",
-  //     },
-  //     {
-  //       url: "https://www.facebook.com/SSTUMTofficial/posts/pfbid02P9CE7mTX1qCsrVoS8SPE6m2jm5B3teDnxhniXdepmyBv3scfnrKQMDfC5BbY8gpJl",
-  //       text: "View Post 2",
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "uae-work-experience",
-  //   title: "UAE Work Experience",
-  //   organization: "1XL Infra & Real Estate Development LLC",
-  //   description:
-  //     "Led AI-driven automation and software projects across the UAE, operating out of **Burj Khalifa, Dubai**. Built enterprise-grade solutions using RPA, n8n, Python, Node.js, machine learning models, Docker, and CRM integrations that optimized workflows, reduced manual effort, and improved operational efficiency for clients in multiple sectors.",
-  // },
   {
     id: "deans-honor-list",
     title: "Dean's Honor List",
@@ -370,61 +331,75 @@ export const certifications: Certification[] = [
 
 export const technicalSkills: Skill[] = [
   {
-    category: "Programming & Scripting",
+    category: "Programming Languages",
     items: [
-      "JavaScript",
-      "TypeScript",
       "Python",
-      "React",
-      "Node.js",
-      "C#",
+      "Java",
+      "JavaScript",
+      "PHP",
+      "SQL",
+      "HTML",
+      "CSS",
       "C/C++",
-      "VB.NET",
     ],
   },
   {
-    category: "RPA & Automation Platforms",
-    items: [
-      "UiPath",
-      "Power Automate",
-      "Blue Prism",
-      "Automation Anywhere",
-      "n8n",
-    ],
+    category: "Frontend",
+    items: ["ReactJS", "Next.js", "Framer"],
+  },
+  {
+    category: "Backend",
+    items: ["Node.js", "Laravel", "Flask", "FastAPI", "REST APIs"],
+  },
+  {
+    category: "Databases and Cloud",
+    items: ["PostgreSQL", "MySQL", "MariaDB (phpMyAdmin)", "CI/CD pipelines"],
   },
   {
     category: "AI/ML & Workflow Tools",
     items: [
-      "OpenAI Whisper",
+      "ML",
+      "Gen AI",
+      "LLMs",
+      "Hugging Face",
       "Qwen",
       "Ollama",
+      "LM Studio",
+      "ComfyUI",
+      "MoneyPrinterTurbo",
       "Docker",
       "ML model integration",
       "LLM pipelines",
+      "RAG",
     ],
   },
   {
-    category: "Web & API Tools",
+    category: "Developer Tools",
     items: [
-      "REST APIs",
+      "Git",
+      "GitHub Desktop",
+      "VS Code",
+      "Cursor",
+      "IntelliJ IDEA",
+      "NetBeans",
+      "XAMPP",
+      "Google Colab",
+      "Kaggle",
+      "Jira",
       "Postman",
       "Selenium",
-      "Puppeteer",
-      "API-driven architecture",
     ],
   },
   {
-    category: "Databases & Cloud",
-    items: ["MySQL", "MongoDB", "Google Cloud", "CI/CD pipelines"],
-  },
-  {
-    category: "Systems & Platforms",
+    category: "Networking & Security (OWASP Top 10)",
     items: [
-      "SAP Fiori/HANA (MM, SD, FI/CO)",
-      "Salesforce",
-      "HubSpot",
-      "Zoho",
-      "npm & CPanel deployments",
+      "Networking",
+      "Cisco Packet Tracer",
+      "Wireshark",
+      "PuTTY",
+      "Burp Suite",
+      "Nmap",
+      "Cryptography",
     ],
   },
   {
@@ -432,15 +407,9 @@ export const technicalSkills: Skill[] = [
     items: [
       "Microsoft 365",
       "Teams",
-      "SharePoint",
       "OneDrive",
       "Zoom",
-      "Windows",
-      "MacOS",
-      "Exchange Server",
-      "Active Directory",
       "hardware and software troubleshooting",
-      "ITSM processes",
       "documentation",
       "user training",
       "customer support",
@@ -452,22 +421,32 @@ export const softSkills = [
   {
     title: "Communication",
     description:
-      "Excellent written and verbal communication skills. Experienced in presenting technical concepts to both technical and non-technical audiences. Skilled in documentation and technical writing.",
+      "I explain technical ideas clearly, whether I'm talking with fellow developers or with people outside tech. I keep my documentation and written updates concise so teammates and clients always know where a project stands.",
   },
   {
     title: "Problem Solving",
     description:
-      "Strong analytical thinking and creative problem-solving abilities. Capable of breaking down complex problems into manageable components and developing effective solutions.",
+      "I like taking a tricky problem apart, finding the root cause, and fixing it step by step. Debugging, testing, and improving reliability are a regular part of my work.",
+  },
+  {
+    title: "Consulting & Client Guidance",
+    description:
+      "I help people understand what they should do before they build or buy. I raise awareness about the right tools, common pitfalls, and best practices, so they can make informed technical decisions instead of guessing.",
   },
   {
     title: "Teamwork",
     description:
-      "Collaborative team player with experience working in diverse groups. Sharp leadership & decision making capabilities. Comfortable giving and receiving feedback, and adapting to different team dynamics and work styles.",
+      "I work well with others, sharing progress through Git, GitHub, and Jira. I'm open to feedback, happy to help teammates when they're stuck, and flexible about adjusting to different workflows.",
   },
   {
-    title: "Leadership Qualities",
+    title: "Punctuality & Time Management",
     description:
-      "Excellent at prioritizing tasks and relegating to the team. Adept at meeting deadlines and managing multiple projects simultaneously. Experienced with agile methodologies and project management tools.",
+      "I'm punctual and respect deadlines, showing up on time for meetings and delivering work when promised. I handle several projects at once by setting priorities, breaking work into smaller tasks, and tracking progress.",
+  },
+  {
+    title: "Adaptability & Learning",
+    description:
+      "I pick up new tools and technologies quickly, from AI frameworks to web stacks, and apply them in real projects. Continuous learning through courses and hands-on practice keeps my skills current.",
   },
 ];
 

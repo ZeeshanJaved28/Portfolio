@@ -1,8 +1,18 @@
 {
   "name": "Zeeshan Javed Portfolio",
   "short_name": "Zeeshan",
-  "icons": [],
-  "theme_color": "#ffffff",
+  "description": "Portfolio of Zeeshan Javed, Software Engineer, AI Developer and Cybersecurity.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#22223b",
   "background_color": "#ffffff",
-  "display": "standalone"
+  "icons": [
+    {
+      "src": "zj-icon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
