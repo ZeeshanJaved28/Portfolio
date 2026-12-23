@@ -26,7 +26,7 @@ export default function ProjectsPage() {
             className="mt-4 group transition-smooth hover:bg-primary/90"
           >
             <a
-              href={contactInfo.socialLinks.github}
+              href="https://github.com/ZeeshanJaved28?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
             >
