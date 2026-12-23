@@ -1,8 +1,14 @@
-import { Button } from "@/components/ui/button"
-import { Github, Linkedin, Mail, MapPin, MessageSquare, Phone } from "lucide-react"
-import ContactForm from "@/components/contact-form"
-import { contactInfo } from "@/lib/data"
-import type { CSSProperties } from "react"
+import { Button } from "@/components/ui/button";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+} from "lucide-react";
+import ContactForm from "@/components/contact-form";
+import { contactInfo } from "@/lib/data";
 
 export default function ContactPage() {
   return (
@@ -17,10 +23,12 @@ export default function ContactPage() {
       </div>
 
       <main className="container relative z-10 mx-auto py-8 md:py-12">
-        <div className="mb-8 text-center md:text-left" data-reveal>
+        <div className="mb-8 text-center md:text-left animate-fade-in">
           <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
             <MessageSquare className="h-7 w-7 md:h-8 md:w-8 text-primary" />
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">Get in Touch</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">
+              Get in Touch
+            </h1>
           </div>
           <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto md:mx-0">
             Looking for scalable software solutions or AI-powered applications?
@@ -33,6 +41,7 @@ export default function ContactPage() {
           <div
             className="glass-card dark:glass-card-dark p-5 sm:p-6 rounded-2xl w-full min-w-0"
             data-reveal
+            data-reveal-md="now"
           >
             <h3 className="text-xl font-semibold mb-4">Send a Message</h3>
             <ContactForm />
@@ -43,9 +52,11 @@ export default function ContactPage() {
             <div
               className="glass-card dark:glass-card-dark p-5 sm:p-6 rounded-2xl min-w-0"
               data-reveal
-              style={{ "--reveal-delay": "0.1s" } as CSSProperties}
+              data-reveal-md="now"
             >
-              <h3 className="text-xl font-semibold mb-4">Contact Information</h3>
+              <h3 className="text-xl font-semibold mb-4">
+                Contact Information
+              </h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-4 min-w-0">
                   <div className="p-2.5 rounded-lg bg-primary/10 shrink-0">
@@ -95,7 +106,7 @@ export default function ContactPage() {
             <div
               className="glass-card dark:glass-card-dark p-5 sm:p-6 rounded-2xl flex-1 flex flex-col justify-center"
               data-reveal
-              style={{ "--reveal-delay": "0.2s" } as CSSProperties}
+              data-reveal-md="now"
             >
               <h3 className="text-lg font-semibold mb-3">Connect with me</h3>
               <div className="flex gap-4">
@@ -139,5 +150,5 @@ export default function ContactPage() {
         </div>
       </main>
     </div>
-  )
+  );
 }

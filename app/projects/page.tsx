@@ -1,6 +1,6 @@
-import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Code, Github } from "lucide-react";
+import { Code, Github } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { projects, contactInfo } from "@/lib/data";
 
@@ -13,13 +13,7 @@ export default function ProjectsPage() {
       </div>
 
       <main className="container relative z-10 py-12">
-        <div className="mb-8">
-          {/* <Button variant="ghost" asChild className="mb-6">
-            <Link href="/">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Home
-            </Link>
-          </Button> */}
+        <div className="mb-8" data-reveal>
           <div className="flex items-center gap-3 mb-2">
             <Code className="h-8 w-8 text-primary" />
             <h1 className="text-4xl md:text-5xl font-bold">Projects</h1>
@@ -46,8 +40,11 @@ export default function ProjectsPage() {
           {projects.map((project, index) => (
             <div
               key={project.id}
-              className="animate-fade-in row-span-3 grid gap-y-0 [grid-template-rows:subgrid]"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="row-span-3 grid gap-y-0 [grid-template-rows:subgrid]"
+              data-reveal
+              style={
+                { "--reveal-delay": `${(index % 3) * 0.08}s` } as CSSProperties
+              }
             >
               <div className="glass-card dark:glass-card-dark rounded-2xl overflow-hidden row-span-3 grid gap-y-0 [grid-template-rows:subgrid]">
                 <ProjectCard project={project} />

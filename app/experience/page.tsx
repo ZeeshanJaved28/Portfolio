@@ -1,6 +1,6 @@
-import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Briefcase, Linkedin, Download } from "lucide-react";
+import { Briefcase, Linkedin, Download } from "lucide-react";
 import { ExperienceCard } from "@/components/experience-card";
 import { experiences, contactInfo, personalInfo } from "@/lib/data";
 
@@ -13,13 +13,7 @@ export default function ExperiencePage() {
       </div>
 
       <main className="container relative z-10 py-12">
-        <div className="mb-8">
-          {/* <Button variant="ghost" asChild className="mb-6">
-            <Link href="/">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Home
-            </Link>
-          </Button> */}
+        <div className="mb-8" data-reveal>
           <div className="flex items-center gap-3 mb-2">
             <Briefcase className="h-8 w-8 text-primary" />
             <h1 className="text-4xl md:text-5xl font-bold">Experience</h1>
@@ -63,8 +57,12 @@ export default function ExperiencePage() {
           {experiences.map((experience, index) => (
             <div
               key={experience.id}
-              className="animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              data-reveal
+              style={
+                {
+                  "--reveal-delay": `${Math.min(index, 2) * 0.1}s`,
+                } as CSSProperties
+              }
             >
               <div className="glass-card dark:glass-card-dark rounded-2xl p-8">
                 <ExperienceCard experience={experience} />

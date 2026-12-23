@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, GraduationCap, CalendarDays } from "lucide-react";
+import type { CSSProperties } from "react";
+import { GraduationCap, CalendarDays } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { educations } from "@/lib/data";
 
@@ -17,14 +16,7 @@ export default function EducationPage() {
       </div>
 
       <main className="container relative z-10 py-12">
-        {/* <Button variant="ghost" asChild className="mb-8">
-          <Link href="/">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Home
-          </Link>
-        </Button> */}
-
-        <div className="mb-8">
+        <div className="mb-8" data-reveal>
           <div className="flex items-center gap-3 mb-2">
             <GraduationCap className="h-8 w-8 text-primary" />
             <h1 className="text-4xl md:text-5xl font-bold">Education</h1>
@@ -38,8 +30,12 @@ export default function EducationPage() {
           {educations.map((education, index) => (
             <div
               key={education.id}
-              className="animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              data-reveal
+              style={
+                {
+                  "--reveal-delay": `${Math.min(index, 2) * 0.1}s`,
+                } as CSSProperties
+              }
             >
               <div className="glass-card dark:glass-card-dark p-8 rounded-2xl">
                 <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-6 mb-4">
