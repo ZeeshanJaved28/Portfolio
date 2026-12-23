@@ -204,3 +204,19 @@
     transition: none;
   }
 }
+
+
+@media (min-width: 768px) {
+  [data-reveal][data-reveal-md="now"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: fadeIn 0.6s ease-out both;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  [data-reveal][data-reveal-md="now"] {
+    animation: none;
+  }
+}
