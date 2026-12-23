@@ -12,7 +12,7 @@ export default function ExperiencePage() {
         <div className="absolute top-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-float" />
       </div>
 
-      <main className="container relative z-10 py-12">
+      <main className="container relative z-10 px-4 py-8 md:py-12">
         <div className="mb-8" data-reveal>
           <div className="flex items-center gap-3 mb-2">
             <Briefcase className="h-8 w-8 text-primary" />
@@ -64,7 +64,7 @@ export default function ExperiencePage() {
                 } as CSSProperties
               }
             >
-              <div className="glass-card dark:glass-card-dark rounded-2xl p-8">
+              <div className="glass-card dark:glass-card-dark rounded-2xl p-2 sm:p-4 md:p-8">
                 <ExperienceCard experience={experience} />
               </div>
             </div>
