@@ -13,18 +13,13 @@ export default function ContactForm() {
     message: "",
   });
   const [formErrors, setFormErrors] = useState<{ email?: string }>({});
-  const [status, setStatus] = useState<{
-    type: "idle" | "sending" | "ok" | "error";
-    text?: string;
-  }>({
-    type: "idle",
-  });
+  const [isSending, setIsSending] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
+    setForm((prev) => ({ ...prev, [name]: value }));
 
     if (name === "email" && formErrors.email) {
       setFormErrors({});
@@ -38,21 +33,22 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSending) return;
 
-    //validate email
+    // validate email
     if (!validateEmail(form.email)) {
       setFormErrors({ email: "Please enter a valid email address" });
       return;
     }
 
-    setStatus({ type: "sending" });
+    setIsSending(true);
 
     try {
       await emailjs.sendForm(
         "service_qjxiwkq",
         "template_a2wyy64",
         formRef.current!,
-        "Gto8IBahhX8VwQ2-l", //public key
+        "Gto8IBahhX8VwQ2-l", // public key
       );
 
       setForm({ name: "", email: "", phone: "", message: "" });
@@ -60,12 +56,15 @@ export default function ContactForm() {
       toast.success("Message sent successfully!", {
         description: "Thank you for reaching out. I'll get back to you soon.",
       });
-    } catch (err: any) {
+    } catch (err) {
       console.error("EmailJS Error:", err);
 
       toast.error("Message could not be sent!", {
         description: "Something went wrong. Please try again later.",
       });
+    } finally {
+      // success ho ya error, button hamesha wapas "Send" ban jaye
+      setIsSending(false);
     }
   };
 
@@ -83,7 +82,7 @@ export default function ContactForm() {
 
       {/* Email and Phone */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
+        <div className="min-w-0">
           <input
             name="email"
             type="email"
@@ -106,7 +105,7 @@ export default function ContactForm() {
           value={form.phone}
           onChange={handleChange}
           placeholder="Phone number (Optional)"
-          className="w-full border rounded p-2 placeholder:text-sm"
+          className="w-full min-w-0 border rounded p-2 placeholder:text-sm"
         />
       </div>
 
@@ -121,14 +120,14 @@ export default function ContactForm() {
         className="w-full border rounded p-2 placeholder:text-sm"
       />
 
-      {/* Submit/status button */}
+      {/* Submit button */}
       <div className="flex items-center gap-3">
         <button
           type="submit"
-          className="bg-primary text-white px-4 py-2 rounded disabled:opacity-60"
-          disabled={status.type === "sending"}
+          className="bg-primary text-primary-foreground px-4 py-2 rounded disabled:opacity-60 disabled:cursor-not-allowed"
+          disabled={isSending}
         >
-          {status.type === "sending" ? "Sending…" : "Send"}
+          {isSending ? "Sending…" : "Send"}
         </button>
       </div>
     </form>

@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -96,6 +97,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body
         className={`${inter.className} flex min-h-screen flex-col`}
         suppressHydrationWarning
@@ -109,7 +115,8 @@ export default function RootLayout({
           <SiteHeader />
           <div className="flex-1 pt-16">{children}</div>
           <SiteFooter />
-          <Toaster position="top-right" richColors closeButton theme="dark" />
+          <ScrollReveal />
+          <Toaster position="top-right" richColors closeButton />
         </ThemeProvider>
       </body>
     </html>

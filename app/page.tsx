@@ -36,6 +36,7 @@ import {
 } from "@/lib/data";
 import { ViewAllLabel } from "@/components/view-all-label";
 import { NeuralBackground } from "@/components/neural-background";
+import type { CSSProperties } from "react";
 
 const heroTags = [
   { label: "Python", Icon: Zap },
@@ -175,7 +176,7 @@ export default function Home() {
         </section>
 
         {/* About Section */}
-        <section className="mb-20">
+        <section className="mb-20" data-reveal>
           <div className="grid md:grid-cols-4 gap-8">
             {/* About Box - Left */}
             <div className="md:col-span-3 glass-card dark:glass-card-dark p-8 rounded-2xl">
@@ -230,55 +231,57 @@ export default function Home() {
         </section>
 
         {/* Quick Stats / Highlights */}
-        <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 mb-20">
-          <Link href="/experience" className="group">
-            <div className="glass-card dark:glass-card-dark p-6 rounded-2xl hover:scale-105 transition-smooth cursor-pointer h-full">
-              <Briefcase className="h-8 w-8 text-primary mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Experience</h3>
-              <p className="text-muted-foreground text-sm mb-4">
-                {experiences.length} positions
-              </p>
-              <ViewAllLabel className="text-primary" />
-            </div>
-          </Link>
-
-          <Link href="/projects" className="group">
-            <div className="glass-card dark:glass-card-dark p-6 rounded-2xl hover:scale-105 transition-smooth cursor-pointer h-full">
-              <Code className="h-8 w-8 text-primary mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Projects</h3>
-              <p className="text-muted-foreground text-sm mb-4">
-                {projects.length} projects
-              </p>
-              <ViewAllLabel className="text-primary" />
-            </div>
-          </Link>
-
-          <Link href="/achievements" className="group">
-            <div className="glass-card dark:glass-card-dark p-6 rounded-2xl hover:scale-105 transition-smooth cursor-pointer h-full">
-              <Award className="h-8 w-8 text-primary mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Achievements</h3>
-              <p className="text-muted-foreground text-sm mb-4">
-                {achievements.length} achievements
-              </p>
-              <ViewAllLabel className="text-primary" />
-            </div>
-          </Link>
-
-          <Link href="/certifications" className="group">
-            <div className="glass-card dark:glass-card-dark p-6 rounded-2xl hover:scale-105 transition-smooth cursor-pointer h-full">
-              <FileText className="h-8 w-8 text-primary mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Certifications</h3>
-              <p className="text-muted-foreground text-sm mb-4">
-                {certifications.length} certifications
-              </p>
-              <ViewAllLabel className="text-primary" />
-            </div>
-          </Link>
+        <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-20">
+          {[
+            {
+              href: "/experience",
+              Icon: Briefcase,
+              title: "Experience",
+              count: `${experiences.length} positions`,
+            },
+            {
+              href: "/projects",
+              Icon: Code,
+              title: "Projects",
+              count: `${projects.length} projects`,
+            },
+            {
+              href: "/achievements",
+              Icon: Award,
+              title: "Achievements",
+              count: `${achievements.length} achievements`,
+            },
+            {
+              href: "/certifications",
+              Icon: FileText,
+              title: "Certifications",
+              count: `${certifications.length} certifications`,
+            },
+          ].map(({ href, Icon, title, count }, i) => (
+            <Link
+              key={href}
+              href={href}
+              className="group min-w-0"
+              data-reveal
+              style={{ "--reveal-delay": `${i * 0.08}s` } as CSSProperties}
+            >
+              <div className="glass-card dark:glass-card-dark p-4 sm:p-6 rounded-2xl md:hover:scale-105 transition-smooth cursor-pointer h-full min-w-0">
+                <Icon className="h-7 w-7 sm:h-8 sm:w-8 text-primary mb-3 sm:mb-4" />
+                <h3 className="text-base sm:text-xl font-semibold mb-1 sm:mb-2 break-words">
+                  {title}
+                </h3>
+                <p className="text-muted-foreground text-sm mb-3 sm:mb-4">
+                  {count}
+                </p>
+                <ViewAllLabel className="text-primary" />
+              </div>
+            </Link>
+          ))}
         </section>
 
         {/* Education Section */}
         <section className="mb-20">
-          <div className="mb-6">
+          <div className="mb-6" data-reveal>
             <div className="flex items-center gap-3 mb-2">
               <GraduationCap className="h-8 w-8 text-primary" />
               <h2 className="text-3xl font-bold">Education</h2>
@@ -292,8 +295,9 @@ export default function Home() {
             {educations.map((education, index) => (
               <div
                 key={education.id}
-                className="animate-fade-in h-full"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="h-full"
+                data-reveal
+                style={{ "--reveal-delay": `${index * 0.1}s` } as CSSProperties}
               >
                 <div className="glass-card dark:glass-card-dark p-6 md:p-8 rounded-2xl h-full flex flex-col">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4 mb-4">
@@ -327,7 +331,7 @@ export default function Home() {
         </section>
 
         {/* Skills Section */}
-        <section className="mb-20">
+        <section className="mb-20" data-reveal>
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-2">
               <Wrench className="h-8 w-8 text-primary" />
@@ -404,7 +408,7 @@ export default function Home() {
 
         {/* Latest Experience Preview */}
         {latestExperience && (
-          <section className="mb-20">
+          <section className="mb-20" data-reveal>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-3xl font-bold">Latest Experience</h2>
               <Button variant="ghost" asChild className="group">
@@ -437,7 +441,7 @@ export default function Home() {
         )}
 
         {/* Featured Projects Preview */}
-        <section className="mb-20">
+        <section className="mb-20" data-reveal>
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-3xl font-bold">Featured Projects</h2>
             <Button variant="ghost" asChild className="group">
@@ -466,7 +470,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mb-10 text-center">
+        <section className="mb-10 text-center" data-reveal>
           <h2 className="text-3xl font-bold mb-3">Let's work together</h2>
           <p className="text-muted-foreground mb-6">
             Looking for scalable software solutions or AI-powered applications?
