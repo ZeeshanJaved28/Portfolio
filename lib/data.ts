@@ -23,7 +23,7 @@ export const personalInfo: PersonalInfo = {
     "Cybersecurity",
   ],
   resumeUrl:
-    "https://drive.google.com/file/d/1KTawbdNw_Z8SG9la-6kQ1VWNu-AnCOJX/view?usp=drive_link",
+    "https://drive.google.com/file/d/1hdOcigJNDsNSzu6Xvv2DstpNQNzsVR_c/view?usp=sharing",
   profileImage:
     process.env.NODE_ENV === "production" ? "/Portfolio/zj.jpeg" : "/zj.jpeg",
 };
