@@ -329,13 +329,13 @@ export const achievements: Achievement[] = [
     description:
       "Achieved an A+ grade in Intermediate and was eligible to apply for the merit-based scholarship by submitting the official scholarship performa.",
   },
-  {
-    id: "cricket-tournament-finalist",
-    title: "Cricket Tournament Finalist",
-    organization: "Govt. PECHS College",
-    description:
-      "Represented the college cricket team in an on-campus cricket tournament and advanced to the final, receiving a trophy in recognition of the team's performance.",
-  },
+  // {
+  //   id: "cricket-tournament-finalist",
+  //   title: "Cricket Tournament Finalist",
+  //   organization: "Govt. PECHS College",
+  //   description:
+  //     "Represented the college cricket team in an on-campus cricket tournament and advanced to the final, receiving a trophy in recognition of the team's performance.",
+  // },
   {
     id: "whgs-academic-excellence",
     title: "Academic Excellence Award",
@@ -352,6 +352,79 @@ export const certifications: Certification[] = [
     issuer: "Combine Foundation",
     date: "Nov 2026",
     url: "https://drive.google.com/file/d/1o6YKsDtZI4OGmi4KJhRU21YB-rbK-9YI/view?usp=sharing",
+    category: "ai",
+    topics:["Generative AI", "AI Skills", "Freelancing & Earning"]
+  },
+  {
+    id: "building-evaluating-advanced-rag",
+    title: "Building and Evaluating Advanced RAG",
+    issuer: "DeepLearning.AI × TruEra & LlamaIndex",
+    date: "June 2025",
+    url: "https://www.deeplearning.ai/accomplishments/b5b36554-03ea-42c3-bd39-5e89e654e5ec?usp=sharing",
+    category: "ai",
+    topics: [
+      "AI Frameworks",
+      "Evaluation and Monitoring",
+      "GenAI Applications",
+      "LLMOps",
+      "RAG",
+      "Search and Retrieval",
+    ],
+  },
+  {
+    id: "building-systems-chatgpt-api",
+    title: "Building Systems with the ChatGPT API",
+    issuer: "DeepLearning.AI × OpenAI",
+    date: "June 2025",
+    url: "https://www.deeplearning.ai/accomplishments/74811196-7e06-4fef-9a75-1cb5265be024?usp=sharing",
+    category: "ai",
+    topics: [
+      "AI Safety",
+      "Chatbots",
+      "GenAI Applications",
+      "Generative Models",
+      "Prompt Engineering",
+    ],
+  },
+  {
+    id: "langchain-llm-application-development",
+    title: "LangChain for LLM Application Development",
+    issuer: "DeepLearning.AI × LangChain",
+    date: "May 2025",
+    url: "https://www.deeplearning.ai/accomplishments/2388a9dd-d6bc-4650-9d14-b4b27e64b4c0?usp=sharing",
+    category: "ai",
+    topics: [
+      "AI Frameworks",
+      "Agents",
+      "Chatbots",
+      "Generative Models",
+      "Prompt Engineering",
+      "RAG",
+    ],
+  },
+  {
+    id: "chatgpt-prompt-engineering-developers",
+    title: "ChatGPT Prompt Engineering for Developers",
+    issuer: "DeepLearning.AI × OpenAI",
+    date: "April 2025",
+    url: "https://www.deeplearning.ai/accomplishments/57216bc1-10e5-44a3-a17e-50f42ec87524?usp=sharing",
+    category: "ai",
+    topics: ["Chatbots", "GenAI Applications", "Prompt Engineering"],
+  },
+  {
+    id: "langchain-chat-with-your-data",
+    title: "LangChain: Chat with Your Data",
+    issuer: "DeepLearning.AI × LangChain",
+    date: "April 2025",
+    url: "https://www.deeplearning.ai/accomplishments/1bcfc586-3652-48ef-8475-e476a37858f9?usp=sharing",
+    category: "ai",
+    topics: [
+      "Computer Vision",
+      "Document Processing",
+      "Embeddings",
+      "RAG",
+      "Vector Databases",
+    ],
   },
   {
     id: "isc2-training-certificate-domain-05",
@@ -359,6 +432,7 @@ export const certifications: Certification[] = [
     issuer: "ISC2",
     date: "July 2024",
     url: "https://drive.google.com/file/d/13CnnYt6WGhSILmGzf2JAb81BIBcxa2B_/view?usp=sharing",
+    category: "security",
   },
   {
     id: "isc2-training-certificate-domain-04",
@@ -366,6 +440,7 @@ export const certifications: Certification[] = [
     issuer: "ISC2",
     date: "July 2024",
     url: "https://drive.google.com/file/d/1jVE1Eedxl0ZUsWZMuVGcwHHX5z39lbvG/view?usp=sharing",
+    category: "security",
   },
   {
     id: "isc2-training-certificate-domain-03",
@@ -373,14 +448,15 @@ export const certifications: Certification[] = [
     issuer: "ISC2",
     date: "July 2024",
     url: "https://drive.google.com/file/d/1joBti9lDK_9xQwHjTTShvFHW20nUCOcl/view?usp=sharing",
+    category: "security",
   },
   {
     id: "isc2-training-certificate-domain-02",
-    title:
-      "Domain 2: Incident Response, Business Continuity and Disaster Recovery Concepts",
+    title: "Domain 2: IR, BC and DR Concepts",
     issuer: "ISC2",
     date: "July 2024",
     url: "https://drive.google.com/file/d/1RJ2FhY0VGAKigctjrQ9UOIp_Ao_yg_RH/view?usp=sharing",
+    category: "security",
   },
   {
     id: "isc2-training-certificate-domain-01",
@@ -388,6 +464,7 @@ export const certifications: Certification[] = [
     issuer: "ISC2",
     date: "July 2024",
     url: "https://drive.google.com/file/d/1l6efgPj9zyNik-ev4SUGXEYPxwyuzep1/view?usp=sharing",
+    category: "security",
   },
 ];
 

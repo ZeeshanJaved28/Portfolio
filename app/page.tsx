@@ -255,7 +255,7 @@ export default function Home() {
               href: "/certifications",
               Icon: FileText,
               title: "Certifications",
-              count: `${certifications.length} certifications`,
+              count: `${certifications.length} certificates`,
             },
           ].map(({ href, Icon, title, count }, i) => (
             <Link

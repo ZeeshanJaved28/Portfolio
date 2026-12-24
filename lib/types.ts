@@ -53,6 +53,8 @@ export interface Certification {
   issuer: string
   date: string
   url?: string
+  category: "ai" | "security"
+  topics?: string[]
 }
 
 export interface Skill {
