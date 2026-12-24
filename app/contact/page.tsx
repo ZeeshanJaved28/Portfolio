@@ -58,7 +58,7 @@ export default function ContactPage() {
                 Contact Information
               </h3>
               <div className="space-y-4">
-                <div className="flex items-start gap-4 min-w-0">
+                <div className="flex items-start gap-3 sm:gap-4 min-w-0">
                   <div className="p-2.5 rounded-lg bg-primary/10 shrink-0">
                     <Mail className="h-5 w-5 text-primary" />
                   </div>
@@ -66,9 +66,10 @@ export default function ContactPage() {
                     <p className="text-sm text-muted-foreground">Email</p>
                     <a
                       href={`mailto:${contactInfo.email}`}
-                      className="font-medium hover:text-primary transition-colors break-all"
+                      className="font-medium text-[15px] sm:text-base hover:text-primary transition-colors"
                     >
-                      {contactInfo.email}
+                      {contactInfo.email.split("@")[0]}
+                      <wbr />@{contactInfo.email.split("@")[1]}
                     </a>
                   </div>
                 </div>
