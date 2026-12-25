@@ -172,7 +172,7 @@ export const projects: Project[] = [
     description:
       "A unified education platform that handles admissions, fees, and learning in one place. I built the Admission and Finance modules along with Moodle-style LMS components.",
     image: img("obeversity.png"),
-    technologies: ["PHP", "MySQL", "LMS"],
+    technologies: ["PHP", "Laravel", "Composer", "MySQL", "LMS"],
     githubUrl: "",
     liveUrl: "https://obeversity.com/",
   },
