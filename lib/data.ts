@@ -144,7 +144,7 @@ export const projects: Project[] = [
       "Git",
       "GitHub",
     ],
-    githubUrl: "https://github.com/ZeeshanJaved28/Portfolio",
+    // githubUrl: "https://github.com/ZeeshanJaved28/Portfolio",
     liveUrl: "https://zeeshanjaved28.github.io/Portfolio/",
   },
   {
@@ -166,16 +166,16 @@ export const projects: Project[] = [
     githubUrl: "",
     liveUrl: "https://medibits.mydigibits.com/",
   },
-  // {
-  //   id: "obeversity-education-management",
-  //   title: "OBEversity – Education Management System",
-  //   description:
-  //     "A unified education platform that handles admissions, fees, and learning in one place. I built the Admission and Finance modules along with Moodle-style LMS components.",
-  //   image: img("obeversity.png"),
-  //   technologies: ["PHP", "MySQL", "LMS"],
-  //   githubUrl: "",
-  //   liveUrl: ""
-  // },
+  {
+    id: "obeversity-education-management",
+    title: "OBEversity – Education Management System",
+    description:
+      "A unified education platform that handles admissions, fees, and learning in one place. I built the Admission and Finance modules along with Moodle-style LMS components.",
+    image: img("obeversity.png"),
+    technologies: ["PHP", "MySQL", "LMS"],
+    githubUrl: "",
+    liveUrl: "https://obeversity.com/",
+  },
   // {
   //   id: "asalqeemat-compare-rates",
   //   title: "AsalQeemat / CompareRates – Price Comparison Platform",
@@ -353,7 +353,7 @@ export const certifications: Certification[] = [
     date: "Nov 2026",
     url: "https://drive.google.com/file/d/1o6YKsDtZI4OGmi4KJhRU21YB-rbK-9YI/view?usp=sharing",
     category: "ai",
-    topics:["Generative AI", "AI Skills", "Freelancing & Earning"]
+    topics: ["Generative AI", "AI Skills", "Freelancing & Earning"],
   },
   {
     id: "building-evaluating-advanced-rag",
@@ -613,7 +613,7 @@ export const softSkills = [
 export const contactInfo: ContactInfo = {
   email: "zeeshanjaved28@hotmail.com",
   location: "Karachi, Pakistan",
-  phone: "+92335212014",
+  phone: "+923352126014",
   socialLinks: {
     linkedin: "https://linkedin.com/in/zeeshanjaved28",
     github: "https://github.com/ZeeshanJaved28",
